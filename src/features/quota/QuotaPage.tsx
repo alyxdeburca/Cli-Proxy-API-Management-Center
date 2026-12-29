@@ -29,6 +29,7 @@ import { ProviderTabs } from '@/features/authFiles/components/ProviderTabs';
 import { QuotaHeader } from './components/QuotaHeader';
 import { QuotaCard } from './components/QuotaCard';
 import { QuotaTimeline } from './components/QuotaTimeline';
+import { ProxQuotaOverview } from './components/ProxQuotaOverview';
 import {
   CARD_ENTRANCE_BUDGET_MS,
   QUOTA_CARD_LAYOUT_KEY,
@@ -89,6 +90,7 @@ export function QuotaPage() {
   const [layout, setLayout] = useState<CardLayout>(() => readCardLayout(QUOTA_CARD_LAYOUT_KEY));
   // Compact cards the user opened to full size; not persisted.
   const [expandedCards, setExpandedCards] = useState<ReadonlySet<string>>(() => new Set());
+  const [showAccounts, setShowAccounts] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   // 页头 + tabs 的入场级联（标题 → meta → 动作 → tabs，级差 70ms）
   const revealRef = useRevealGroup<HTMLDivElement>();
@@ -387,9 +389,21 @@ export function QuotaPage() {
   };
 
   const isEmpty = !loading && filteredEntries.length === 0;
+  const showAccountSection =
+    showAccounts || !['all', 'claude', 'codex', 'antigravity'].includes(tab);
 
   return (
     <div className={styles.page} ref={revealRef}>
+      <ProxQuotaOverview
+        selectedProvider={tab}
+        onSelectProvider={(prov) => handleTabChange(prov)}
+        showAccounts={showAccounts}
+        onToggleAccounts={() => setShowAccounts((v) => !v)}
+        onRefreshExternal={handleRefreshPage}
+      />
+
+      {showAccountSection && (
+      <>
       <QuotaHeader
         totalCount={entries.length}
         loadedCount={loadedCount}
@@ -542,6 +556,8 @@ export function QuotaPage() {
           resolvedTheme={resolvedTheme}
         />
       </section>
+      </>
+      )}
     </div>
   );
 }

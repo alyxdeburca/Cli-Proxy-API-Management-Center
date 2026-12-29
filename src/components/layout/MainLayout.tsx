@@ -36,7 +36,6 @@ import {
   IconSidebarSystem,
   IconChevronDown,
 } from '@/components/ui/icons';
-import { INLINE_LOGO_JPEG } from '@/assets/logoInline';
 import {
   useAuthStore,
   useLoginTransitionStore,
@@ -368,8 +367,8 @@ export function MainLayout() {
   const themeMenuRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
 
-  const fullBrandName = 'CLI Proxy API Management Center';
-  const abbrBrandName = t('title.abbr');
+  const fullBrandName = 'prox — CLIProxyAPI';
+  const abbrBrandName = 'prox';
   const arrivingFromLogin = useLoginTransitionStore((state) => state.phase === 'revealing');
   const isLogsPage = location.pathname.startsWith('/logs');
   const isPluginResourcePage = location.pathname.startsWith('/plugin-pages');
@@ -1182,10 +1181,26 @@ export function MainLayout() {
         >
           <div className="sidebar-header">
             <div className="sidebar-brand" title={fullBrandName}>
-              <img src={INLINE_LOGO_JPEG} alt="CPAMC logo" className="sidebar-brand-logo" />
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="sidebar-brand-logo"
+                style={{ background: 'transparent', borderRadius: 6 }}
+              >
+                <rect width="24" height="24" rx="6" fill="rgba(249,115,22,0.14)" />
+                <path
+                  d="M6 15.5 11.5 6.5h4L11 13h6.5L11 18.5l1.2-3H6Z"
+                  fill="#f97316"
+                />
+              </svg>
               {showSidebarLabels && (
                 <span className="sidebar-brand-text">
-                  <span className="sidebar-brand-title">{abbrBrandName}</span>
+                  <span className="sidebar-brand-title" style={{ letterSpacing: '-0.02em', fontWeight: 700 }}>
+                    {abbrBrandName}
+                  </span>
                 </span>
               )}
             </div>

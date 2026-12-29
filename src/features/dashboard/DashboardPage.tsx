@@ -16,6 +16,7 @@ import { formatCompactNumber, formatDateValue, formatPercent } from '@/utils/for
 import { useDashboardOverview } from './hooks/useDashboardOverview';
 import { LiveWire } from './components/LiveWire';
 import { Meter } from './components/Meter';
+import { ProxTokenTelemetry } from './components/ProxTokenTelemetry';
 import { Sparkline } from './components/Sparkline';
 import { ThroughputChart } from './components/ThroughputChart';
 import { useCountUp, useRevealGroup, useRevealOnScroll } from '@/hooks/motion';
@@ -77,6 +78,11 @@ export function DashboardPage() {
       return t('basic_settings.routing_strategy_weighted_round_robin');
     }
     if (raw === 'fill-first') return t('basic_settings.routing_strategy_fill_first');
+    if (raw === 'soonest-reset-first') {
+      return t('basic_settings.routing_strategy_soonest_reset_first', {
+        defaultValue: 'soonest-reset-first (burn expiring quota)',
+      });
+    }
     return raw;
   }, [config?.routingStrategy, t]);
 
@@ -331,6 +337,8 @@ export function DashboardPage() {
       </section>
 
       {/* ---------- Traffic ---------- */}
+      <ProxTokenTelemetry />
+
       <section className={styles.section} ref={trafficRef}>
         <header className={styles.sectionHead}>
           <span className={styles.eyebrow}>{t('dashboard.traffic_eyebrow')}</span>
